@@ -1,57 +1,724 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campus Canteen</title>
-  <link rel="stylesheet" href="style.css" />
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Canteen | Fresh Bites</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-  <!-- Header -->
-  <header class="header">
-    <h1>Campus Canteen</h1>
-    <p>Welcome to RGUKT Canteen</p>
-  </header>
+<!-- NAVIGATION BAR -->
+<header>
+    <nav class="navbar">
 
-  <main class="container">
-    <!-- Food Menu Section -->
-    <section class="section">
-      <h2>Food Menu</h2>
+        <div class="logo">
+            <img src="images/canteen-logo.png" alt="Canteen Logo">
+            <div>Campus<span>Canteen</span></div>
+        </div>
 
-      <div class="search-box">
-        <label for="searchInput">Search food</label>
-        <input type="text" id="searchInput" placeholder="Search for a food item..." />
-      </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#variables">Variables</a></li>
+            <li><a href="#functions">Functions</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#triggers">Triggers</a></li>
+            <li><a href="#popups">Popups</a></li>
+            <li><a href="#menu">Food Menu</a></li>
+        </ul>
 
-      <div id="menuGrid" class="menu-grid">
-        <!-- Food cards added dynamically by script.js -->
-      </div>
-    </section>
+    </nav>
+</header>
 
-    <!-- Your Cart Section -->
-    <section class="section">
-      <h2>Your Cart</h2>
+<!-- HOME SECTION -->
+<section id="home" class="hero">
 
-      <div id="cartContainer">
-        <p class="empty-text">Your cart is empty. Add something from the menu.</p>
-      </div>
+    <div class="hero-content">
 
-      <div class="bill-box">
-        <h3>Final Bill</h3>
-        <p>Total: ₹<span id="subtotal">0.00</span></p>
-        <p>GST (5%): ₹<span id="gst">0.00</span></p>
-        <p>Discount: - ₹<span id="discount">0.00</span></p>
-        <p class="amount-pay"><strong>Amount to pay: ₹<span id="finalTotal">0.00</span></strong></p>
-        <p class="discount-note">10% discount is given when the total is ₹200 or more.</p>
+        <p class="small-heading">A LITTLE TASTE OF HAPPINESS</p>
 
-        <button id="placeOrderBtn" class="place-order-btn">Place Order</button>
-      </div>
+        <h1>Fresh Bites,<br>
+            <span>Happy Breaks!</span>
+        </h1>
 
-      <p id="orderMessage" class="order-message"></p>
-    </section>
-  </main>
+        <p>
+            Welcome to our Campus Canteen!
+            Enjoy tasty meals, refreshing drinks and
+            delicious snacks at affordable prices.
+            Your favourite food is just one click away.
+        </p>
+
+        <a href="#menu" class="main-btn">Discover Our Menu</a>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="images/heroimage.jpeg" alt="Fresh and healthy food">
+    </div>
+
+</section>
+
+
+<!-- VARIABLES AND SCOPE -->
+<section id="variables" class="section">
+
+    <div class="section-heading">
+        <p>LEARN JAVASCRIPT • 01</p>
+        <h2>Variables & Scope</h2>
+        <span>Learn how JavaScript stores and manages information.</span>
+    </div>
+
+    <div class="info-card">
+
+        <h3>Types of Variables</h3>
+
+        <div class="three-grid">
+            <div class="mini-card">
+                <h3>var</h3>
+                <p>Used to declare a variable with function scope.</p>
+            </div>
+
+            <div class="mini-card">
+                <h3>let</h3>
+                <p>Used to declare a block-scoped variable.</p>
+            </div>
+
+            <div class="mini-card">
+                <h3>const</h3>
+                <p>Used to declare a variable that cannot be reassigned.</p>
+            </div>
+
+        </div>
+
+        <h3 class="sub-heading">Types of Scope</h3>
+
+        <div class="three-grid">
+            <div class="mini-card">
+                <h3>Global Scope</h3>
+                <p>Can be accessed from different parts of the script.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Function Scope</h3>
+                <p>Can be accessed inside a particular function.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Block Scope</h3>
+                <p>Can be accessed only inside a block.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Lexical Scope</h3>
+                <p>Inner functions can access outer function variables.</p>
+            </div>
+        </div>
+
+
+        <button class="primary-btn" id="scopeBtn">
+            Explore Variable Scope
+        </button>
+
+        <p class="output" id="scopeOutput">
+            Click to explore JavaScript variables.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- FUNCTIONS -->
+<section id="functions" class="section alternate">
+
+    <div class="section-heading">
+        <p>LEARN JAVASCRIPT • 02</p>
+        <h2>JavaScript Functions</h2>
+        <span>Write once and reuse your code whenever needed.</span>
+    </div>
+
+    <div class="three-grid">
+        <div class="mini-card">
+            <h3>Function Declaration</h3>
+            <p>Calculates the total food price.</p>
+            <button class="secondary-btn" id="declarationBtn">Execute</button>
+        </div>
+
+        <div class="mini-card">
+            <h3>Function Expression</h3>
+            <p>Calculates GST on a food bill.</p>
+            <button class="secondary-btn" id="expressionBtn">Execute</button>
+        </div>
+
+        <div class="mini-card">
+            <h3>Arrow Function</h3>
+            <p>Calculates a special food discount.</p>
+            <button class="secondary-btn" id="arrowBtn">Execute</button>
+        </div>
+
+        <div class="mini-card">
+            <h3>Anonymous Function</h3>
+            <p>Displays a message when clicked.</p>
+            <button class="secondary-btn" id="anonymousBtn">Execute</button>
+        </div>
+
+        <div class="mini-card">
+            <h3>IIFE</h3>
+            <p>Executes a function immediately.</p>
+            <button class="secondary-btn" id="iifeBtn">Execute</button>
+        </div>
+
+        <div class="mini-card">
+            <h3>Parameters & Return</h3>
+            <p>Calculates the quantity and total amount.</p>
+            <button class="secondary-btn" id="parameterBtn">Execute</button>
+        </div>
+
+    </div>
+
+    <p class="output" id="functionOutput">
+        Function results will appear here.
+    </p>
+
+</section>
+
+
+<!-- EVENTS -->
+<section id="events" class="section">
+    <div class="section-heading">
+        <p>LEARN JAVASCRIPT • 03</p>
+        <h2>JavaScript Events</h2>
+        <span>Make the website interactive with user actions.</span>
+    </div>
+
+    <div class="three-grid">
+        <div class="mini-card">
+            <h3>Mouse Events</h3>
+            <p>Click, double-click, mouseover and mouseout.</p>
+            <button class="secondary-btn" id="mouseBtn">
+                Test Mouse Events
+            </button>
+        </div>
+
+        <div class="mini-card">
+            <h3>Keyboard Events</h3>
+            <p>Detect keyboard actions using keydown and keyup.</p>
+            <input type="text" id="keyInput" placeholder="Type something">
+            <p id="keyOutput">Keyboard output appears here.</p>
+        </div>
+
+        <div class="mini-card">
+            <h3>Form Events</h3>
+            <p>Practice input, change, focus, blur and submit.</p>
+
+            <form id="demoForm">
+
+                <input type="text" id="demoName"
+                       placeholder="Enter your name" required>
+
+                <select id="demoCategory" required>
+                    <option value="">Choose category</option>
+                    <option>Student</option>
+                    <option>Faculty</option>
+                </select>
+
+                <button type="submit" class="secondary-btn">
+                    Submit Form
+                </button>
+
+            </form>
+
+            <p id="formOutput"></p>
+        </div>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>Mouse Event Practice</h3>
+        <div class="event-box" id="eventBox">
+            Move your mouse or click inside this box!
+        </div>
+
+        <p class="output" id="mouseOutput">
+            Mouse event results will appear here.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- EVENT TRIGGERS -->
+<section id="triggers" class="section alternate">
+
+    <div class="section-heading">
+        <p>LEARN JAVASCRIPT • 04</p>
+        <h2>Event Triggers & Handling</h2>
+        <span>Understand different ways of handling events.</span>
+    </div>
+
+    <div class="three-grid">
+
+        <div class="mini-card">
+            <h3>Inline Event</h3>
+            <p>Event is written directly inside an HTML element.</p>
+            <button class="secondary-btn"
+                    onclick="inlineMessage()">
+                Trigger Event
+            </button>
+        </div>
+        <div class="mini-card">
+            <h3>DOM Event Property</h3>
+            <p>Assigns an event directly to an element.</p>
+            <button class="secondary-btn" id="domBtn">
+                DOM Event
+            </button>
+        </div>
+        <div class="mini-card">
+            <h3>addEventListener()</h3>
+            <p>Attaches an event handler to an element.</p>
+            <button class="secondary-btn" id="listenerBtn">
+                Add Listener
+            </button>
+        </div>
+        <div class="mini-card">
+            <h3>removeEventListener()</h3>
+            <p>Removes an attached event handler.</p>
+            <button class="secondary-btn" id="removeBtn">
+                Remove Listener
+            </button>
+        </div>
+        <div class="mini-card">
+            <h3>click()</h3>
+            <p>Automatically triggers another button click.</p>
+            <button class="secondary-btn" id="autoAddBtn">
+                Auto Add Food
+            </button>
+        </div>
+        <div class="mini-card">
+            <h3>Custom Events</h3>
+            <p>Creates an event for a specific application task.</p>
+            <button class="secondary-btn" id="customBtn">
+                Create Event
+            </button>
+        </div>
+
+    </div>
+
+    <button class="primary-btn" id="dispatchBtn">
+        Trigger dispatchEvent()
+    </button>
+
+    <p class="output" id="triggerOutput">
+        Event results will appear here.
+    </p>
+
+</section>
+
+
+<!-- POPUP BOXES -->
+<section id="popups" class="section">
+    <div class="section-heading">
+        <p>LEARN JAVASCRIPT • 05</p>
+        <h2>JavaScript Popup Boxes</h2>
+        <span>Display messages and collect customer information.</span>
+    </div>
+
+    <div class="three-grid">
+        <div class="mini-card">
+            <h3>Alert Box</h3>
+            <p>Displays an important message.</p>
+            <button class="secondary-btn" id="alertBtn">
+                Show Alert
+            </button>
+        </div>
+        <div class="mini-card">
+            <h3>Confirm Box</h3>
+            <p>Asks the customer to confirm an action.</p>
+            <button class="secondary-btn" id="confirmBtn">
+                Confirm Action
+            </button>
+        </div>
+        <div class="mini-card">
+            <h3>Prompt Box</h3>
+            <p>Collects the customer's name.</p>
+            <button class="secondary-btn" id="promptBtn">
+                Enter Your Name
+            </button>
+            <p id="nameOutput"></p>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- FOOD MENU -->
+<section id="menu" class="section alternate">
+
+    <div class="section-heading">
+        <p>FRESHLY PREPARED • FULL OF FLAVOUR</p>
+        <h2>Discover Your Food Paradise!</h2>
+        <span>From delicious meals to tasty snacks, something for every craving!</span>
+    </div>
+
+    <!-- SEARCH FOOD -->
+    <div class="menu-search">
+        <input type="text" id="searchInput"
+        placeholder="Search your favourite food...">
+        <span id="searchCount"></span>
+    </div>
+
+    <div class="food-grid" id="foodMenu">
+
+        <!-- 1. VEG FRIED RICE -->
+        <div class="food-card" data-name="Veg Fried Rice">
+            <img src="images/vegfriedrice.jpeg"
+            alt="Veg Fried Rice">
+            <div class="food-details">
+                <h3>Veg Fried Rice</h3>
+                <p>Delicious rice tossed with fresh vegetables and spices.</p>
+                <div class="food-bottom">
+                    <strong>₹90</strong>
+                    <button class="add-btn" data-name="Veg Fried Rice">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. CHICKEN BIRYANI -->
+        <div class="food-card" data-name="Chicken Biryani">
+            <img src="images/chickenbiryani.jpg"
+            alt="Chicken Biryani">
+            <div class="food-details">
+                <h3>Chicken Biryani</h3>
+                <p>Aromatic basmati rice cooked with delicious chicken and spices.</p>
+                <div class="food-bottom">
+                    <strong>₹160</strong>
+                    <button class="add-btn" data-name="Chicken Biryani">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. MASALA DOSA -->
+        <div class="food-card" data-name="Masala Dosa">
+            <img src="images/masaladosa.jpeg"
+            alt="Masala Dosa">
+            <div class="food-details">
+                <h3>Masala Dosa</h3>
+                <p>Golden crispy dosa filled with flavourful potato masala.</p>
+                <div class="food-bottom">
+                    <strong>₹60</strong>
+                    <button class="add-btn" data-name="Masala Dosa">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. EGG DOSA -->
+        <div class="food-card" data-name="Egg Dosa">
+            <img src="images/eggdosa.jpeg"
+            alt="Egg Dosa">
+            <div class="food-details">
+                <h3>Egg Dosa</h3>
+                <p>Crispy dosa topped with egg, onions and tasty masala.</p>
+                <div class="food-bottom">
+                    <strong>₹70</strong>
+                    <button class="add-btn" data-name="Egg Dosa">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. IDLI -->
+        <div class="food-card" data-name="Idli">
+            <img src="images/idly.jpeg"
+            alt="Idli">
+            <div class="food-details">
+                <h3>Soft Idli</h3>
+                <p>Soft and fluffy idlis served with chutney and sambar.</p>
+                <div class="food-bottom">
+                    <strong>₹40</strong>
+                    <button class="add-btn" data-name="Idli">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. VEG NOODLES -->
+        <div class="food-card" data-name="Veg Noodles">
+            <img src="images/vegnoodles.jpeg"
+            alt="Veg Noodles">
+            <div class="food-details">
+                <h3>Veg Noodles</h3>
+                <p>Hot noodles tossed with crunchy vegetables and sauces.</p>
+                <div class="food-bottom">
+                    <strong>₹90</strong>
+                    <button class="add-btn" data-name="Veg Noodles">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. CHICKEN NOODLES -->
+        <div class="food-card" data-name="Chicken Noodles">
+            <img src="images/chickennoodles.jpeg"
+            alt="Chicken Noodles">
+            <div class="food-details">
+                <h3>Chicken Noodles</h3>
+                <p>Delicious noodles with chicken and special sauces.</p>
+                <div class="food-bottom">
+                    <strong>₹130</strong>
+                    <button class="add-btn" data-name="Chicken Noodles">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. GOBI MANCHURIAN -->
+        <div class="food-card" data-name="Gobi Manchurian">
+            <img src="images/Gobimanchuria.jpeg"
+            alt="Gobi Manchurian">
+            <div class="food-details">
+                <h3>Gobi Manchurian</h3>
+                <p>Crispy cauliflower tossed in spicy Manchurian sauce.</p>
+                <div class="food-bottom">
+                    <strong>₹80</strong>
+                    <button class="add-btn" data-name="Gobi Manchurian">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. PANEER FRIED RICE -->
+        <div class="food-card" data-name="Paneer Fried Rice">
+            <img src="images/paneerfriedrice.jpeg"
+            alt="Paneer Fried Rice">
+            <div class="food-details">
+                <h3>Paneer Fried Rice</h3>
+                <p>Flavourful fried rice with soft paneer cubes.</p>
+                <div class="food-bottom">
+                    <strong>₹120</strong>
+                    <button class="add-btn" data-name="Paneer Fried Rice">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. VEG BURGER -->
+        <div class="food-card" data-name="Veg Burger">
+            <img src="images/vegburger.jpeg"
+            alt="Veg Burger">
+            <div class="food-details">
+                <h3>Veg Burger</h3>
+                <p>Juicy burger filled with a crispy patty and fresh veggies.</p>
+                <div class="food-bottom">
+                    <strong>₹90</strong>
+                    <button class="add-btn" data-name="Veg Burger">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. VEG PIZZA -->
+        <div class="food-card" data-name="Veg Pizza">
+            <img src="images/pizza.jpeg"
+            alt="Veg Pizza">
+            <div class="food-details">
+                <h3>Veg Pizza</h3>
+                <p>Cheesy pizza topped with colourful fresh vegetables.</p>
+                <div class="food-bottom">
+                    <strong>₹130</strong>
+                    <button class="add-btn" data-name="Veg Pizza">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. FRENCH FRIES -->
+        <div class="food-card" data-name="French Fries">
+            <img src="images/frenchfries.jpeg"
+            alt="French Fries">
+            <div class="food-details">
+                <h3>French Fries</h3>
+                <p>Golden crispy potato fries with a delicious seasoning.</p>
+                <div class="food-bottom">
+                    <strong>₹70</strong>
+                    <button class="add-btn" data-name="French Fries">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13. PAROTTA -->
+        <div class="food-card" data-name="Parotta">
+            <img src="images/parota.jpeg"
+            alt="Parotta">
+            <div class="food-details">
+                <h3>Parotta</h3>
+                <p>Soft and flaky layered parotta served with tasty curry.</p>
+                <div class="food-bottom">
+                    <strong>₹50</strong>
+                    <button class="add-btn" data-name="Parotta">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14. ALOO BONDA -->
+        <div class="food-card" data-name="Aloo Bonda">
+            <img src="images/aloobonda.jpeg"
+            alt="Aloo Bonda">
+            <div class="food-details">
+                <h3>Aloo Bonda</h3>
+                <p>Hot crispy potato bondas with a tasty spicy filling.</p>
+                <div class="food-bottom">
+                    <strong>₹35</strong>
+                    <button class="add-btn" data-name="Aloo Bonda">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15. SAMOSA -->
+        <div class="food-card" data-name="Samosa">
+            <img src="images/samosa.jpeg"
+            alt="Samosa">
+            <div class="food-details">
+                <h3>Veg Samosa</h3>
+                <p>Crunchy golden samosa with a spicy potato filling.</p>
+                <div class="food-bottom">
+                    <strong>₹25</strong>
+                    <button class="add-btn" data-name="Samosa">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 16. VEG SANDWICH -->
+        <div class="food-card" data-name="Veg Sandwich">
+            <img src="images/vegsandwich.jpeg"
+            alt="Veg Sandwich">
+            <div class="food-details">
+                <h3>Veg Sandwich</h3>
+                <p>Fresh sandwich packed with vegetables and creamy filling.</p>
+                <div class="food-bottom">
+                    <strong>₹55</strong>
+                    <button class="add-btn" data-name="Veg Sandwich">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 17. PANEER BUTTER MASALA -->
+        <div class="food-card" data-name="Paneer Butter Masala">
+            <img src="images/buttermasala.jpeg"
+            alt="Paneer Butter Masala">
+            <div class="food-details">
+                <h3>Paneer Butter Masala</h3>
+                <p>Soft paneer cubes in a rich and creamy tomato gravy.</p>
+                <div class="food-bottom">
+                    <strong>₹140</strong>
+                    <button class="add-btn" data-name="Paneer Butter Masala">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 18. MANGO JUICE -->
+        <div class="food-card" data-name="Mango Juice">
+            <img src="images/mangojuice.jpeg"
+            alt="Mango Juice">
+            <div class="food-details">
+                <h3>Fresh Mango Juice</h3>
+                <p>Sweet and refreshing mango drink served chilled.</p>
+                <div class="food-bottom">
+                    <strong>₹50</strong>
+                    <button class="add-btn" data-name="Mango Juice">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 19. ORANGE JUICE -->
+        <div class="food-card" data-name="Orange Juice">
+            <img src="images/orangejuice.jpeg"
+            alt="Orange Juice">
+            <div class="food-details">
+                <h3>Fresh Orange Juice</h3>
+                <p>Freshly prepared citrus juice full of refreshing flavour.</p>
+                <div class="food-bottom">
+                    <strong>₹45</strong>
+                    <button class="add-btn" data-name="Orange Juice">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 20. CHOCOLATE MILKSHAKE -->
+        <div class="food-card" data-name="Chocolate Milkshake">
+            <img src="images/choclatemilk.jpeg"
+            alt="Chocolate Milkshake">
+            <div class="food-details">
+                <h3>Chocolate Milkshake</h3>
+                <p>Thick and creamy chocolate shake for sweet cravings.</p>
+                <div class="food-bottom">
+                    <strong>₹80</strong>
+                    <button class="add-btn" data-name="Chocolate Milkshake">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SHOPPING CART -->
+    <!-- Keep your existing cart-container and bill-section here -->
+
+</section>
+
+    <!-- SHOPPING CART -->
+    <div class="cart-container" id="cart">
+
+        <div class="cart-heading">
+            <h2>Your Food Basket</h2>
+            <span id="cartCount">0 Items</span>
+        </div>
+
+        <div id="cartItems">
+            <p class="empty-cart">
+                Your basket is waiting! Add your favourite food.
+            </p>
+        </div>
+
+        <div class="bill-section">
+
+            <h3>Order Bill Summary</h3>
+
+            <div class="bill-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0.00</strong>
+            </div>
+
+            <div class="bill-row">
+                <span>GST (5%)</span>
+                <strong id="gst">₹0.00</strong>
+            </div>
+
+            <div class="bill-row">
+                <span>Discount (10%)</span>
+                <strong id="discount">₹0.00</strong>
+            </div>
+
+            <div class="bill-row final-total">
+                <span>Final Amount</span>
+                <strong id="finalTotal">₹0.00</strong>
+            </div>
+
+            <button class="primary-btn full-btn" id="orderBtn">
+                Place My Order
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>pavani-Campus Canteen</h2>
+    <p>Fresh Food • Fresh Feelings • Happy Campus</p>
+    <p class="copyright">
+        © 2026 Campus Canteen |
+        siva parvathi
+    </p>
+
+</footer>
 
 </body>
 </html>
